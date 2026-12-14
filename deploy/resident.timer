@@ -1,0 +1,12 @@
+[Unit]
+Description=Wake the AI resident three times a day
+
+[Timer]
+OnCalendar=*-*-* 01:00:00 UTC
+OnCalendar=*-*-* 07:00:00 UTC
+OnCalendar=*-*-* 13:00:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

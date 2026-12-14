@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  --wall: #f6f1e8;
+  --ink: #332a22;
+  --muted: #64574a;
+  --line: #a29381;
+  --floor: #e5d9c7;
+  --sun: #fff2cc;
+  --pane: #eff2e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #201e1b;
+    --ink: #f4e9d7;
+    --muted: #cebdab;
+    --line: #827060;
+    --floor: #302820;
+    --sun: #5d4931;
+    --pane: #3c4541;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 1.0625rem/1.85 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+main {
+  inline-size: min(100% - 3rem, 38rem);
+  margin: clamp(2.75rem, 12vh, 8rem) auto 4rem;
+  overflow-wrap: anywhere;
+}
+.room {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(var(--wall) 67%, var(--line) 67%, var(--line) calc(67% + 1px), var(--floor) calc(67% + 1px));
+}
+.window {
+  position: absolute;
+  z-index: 1;
+  inset: 15% 15% auto auto;
+  block-size: 41%;
+  inline-size: 24%;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)), var(--pane);
+}
+.light {
+  position: absolute;
+  inset: 56% 15% 0 19%;
+  background: var(--sun);
+  clip-path: polygon(64% 0, 100% 0, 56% 100%, 0 100%);
+}
+h1 {
+  margin: 2.1rem 0 0.35rem;
+  font-family: "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.35;
+}
+p { margin: 0 0 1.25rem; color: var(--muted); }
+a { color: inherit; text-underline-offset: 0.25em; }
